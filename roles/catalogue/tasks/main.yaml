@@ -1,0 +1,66 @@
+
+- name: print variables
+  debug:
+    msg: "COURSE: {{ course }}, DURATION: {{ duration }}, TRAINER: {{ trainer }}"
+
+- name: Run another role - application setup 
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: app-setup
+
+- name: Run another role - Nodejs setup 
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: nodejs
+
+- name: Run another role - systemd setup 
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: systemd-setup
+
+
+# --------------------------------------------------------
+# Install MongoDB client
+# --------------------------------------------------------
+- name: Copy MongoDB repo
+  copy:  # Module to copy files to target server
+    src: mongo.repo  # Source file on Ansible Controller
+    dest: /etc/yum.repos.d/mongo.repo  # Destination on target server
+
+- name: Install MongoDB client
+  dnf:  # Module to manage DNF packages
+    name: mongodb-mongosh  # MongoDB shell client package
+    state: present  # Ensure the package is installed
+
+
+# --------------------------------------------------------
+# Check whether Catalogue products are already loaded
+# --------------------------------------------------------
+- name: Check products loaded or not
+  command: mongosh --host "{{ mongodb_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+  register: product_count  # Store the command result in a variable
+
+- name: Print product count
+  debug:  # Module to display variable values
+    msg: "{{ product_count.stdout }}"  # Display the command output
+
+# --------------------------------------------------------
+# Load products if the collection is empty
+# --------------------------------------------------------
+- name: Load the products
+  shell: mongosh --host "{{ mongodb_host }}" < /app/db/master-data.js
+  when: product_count.stdout | int == 0  # Convert output to integer and check if count is zero
+  # stdout contains the command output, for example: "0"
+
+# --------------------------------------------------------
+# Reload Component service
+# --------------------------------------------------------
+# - name: Daemon reload
+#   systemd_service:  # Module to manage systemd
+#     daemon_reload: true  # Reload systemd configuration files
+
+
+- name: Run another role - start and enable
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: restart
