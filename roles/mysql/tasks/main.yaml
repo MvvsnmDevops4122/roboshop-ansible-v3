@@ -31,6 +31,18 @@
         state: started                      # Ensure the service is running
         enabled: yes                        # Start automatically at boot
 
+
+    # -------------------------------------
+    # Install bot3 and botocore 
+    # -------------------------------------
+    - name: Install boto3 and botocore inside a virtual environment
+      ansible.builtin.pip:
+        name:
+          - boto3
+          - botocore
+        state: present
+        executable: pip3.13 # Python 3.13 package manager used to install Python packages.
+
     # -------------------------------------
     # Set MySQL root password
     # -------------------------------------

@@ -1,1 +1,5 @@
-mysql_root_password: "{{ lookup('amazon.aws.ssm_parameter', '/roboshop/{{ env }} /mysql_root_password', decrypt=false, region='us-east-1') }}"
+# Retrieve the MySQL root password from AWS Systems Manager Parameter Store.
+# Uses the Amazon AWS SSM Parameter lookup plugin.
+# decrypt=false means the parameter is not decrypted by the lookup.
+# Uses the us-east-1 AWS region.
+mysql_root_password: "{{ lookup('amazon.aws.ssm_parameter', '/roboshop/{{ env }}/mysql_root_password', decrypt=false, region='us-east-1') }}"
