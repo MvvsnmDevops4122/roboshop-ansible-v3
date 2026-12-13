@@ -28,6 +28,19 @@
         state: started                     # Ensure the service is running
         enabled: yes                       # Start automatically at boot
 
+
+    # -------------------------------------
+    # Install bot3 and botocore 
+    # -------------------------------------
+    - name: Install boto3 and botocore via pip
+      ansible.builtin.pip:
+        name:
+          - boto3 
+          - botocore
+        state: present
+        executable: pip3 # Use pip, the Python package manager for Python 3.
+
+        
     # -------------------------------------
     # Add RabbitMQ user and assign permissions
     # -------------------------------------
