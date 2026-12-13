@@ -5,7 +5,3 @@
   - "{{ component }}"
 
   
-# roles: – Specifies which roles to execute.
-# EX: mongodb – Name of the role inside the roles/ directory.
-# Inventory group name must match the component variable.
-# Role directory name must also match the component variable.
