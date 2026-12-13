@@ -1,2 +1,5 @@
+# Retrieve RabbitMQ username from AWS Systems Manager Parameter Store.
 rabbitmq_user: "{{ lookup('amazon.aws.aws_ssm', '/roboshop/{{ env }}/rabbitmq_user', decrypt=true, region='us-east-1') }}"
+
+# Retrieve RabbitMQ password from AWS Systems Manager Parameter Store.
 rabbitmq_password: "{{ lookup('amazon.aws.aws_ssm', '/roboshop/{{ env }}/rabbitmq_password', decrypt=true, region='us-east-1') }}"
