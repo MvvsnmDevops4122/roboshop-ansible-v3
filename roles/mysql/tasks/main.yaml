@@ -35,13 +35,13 @@
     # -------------------------------------
     # Install bot3 and botocore 
     # -------------------------------------
-    - name: Install boto3 and botocore inside a virtual environment
+    - name: Install boto3 and botocore via pip
       ansible.builtin.pip:
         name:
-          - boto3
+          - boto3 
           - botocore
         state: present
-        executable: pip3.13 # Python 3.13 package manager used to install Python packages.
+        executable: pip3 # Use pip, the Python package manager for Python 3.
 
     # -------------------------------------
     # Set MySQL root password
