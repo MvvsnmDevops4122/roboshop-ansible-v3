@@ -3,15 +3,27 @@
   debug:
     msg: "COURSE: {{ course }}, DURATION: {{ duration }}, TRAINER: {{ trainer }}"
 
+# --------------------------------------------------------
+# Application Setup
+# --------------------------------------------------------
+
 - name: Run another role - application setup 
   ansible.builtin.include_role:
     name: common
     tasks_from: app-setup
 
+# --------------------------------------------------------
+# Node.js Setup
+# --------------------------------------------------------
+
 - name: Run another role - Nodejs setup 
   ansible.builtin.include_role:
     name: common
     tasks_from: nodejs
+
+# --------------------------------------------------------
+# Systemd Service Setup
+# --------------------------------------------------------
 
 - name: Run another role - systemd setup 
   ansible.builtin.include_role:

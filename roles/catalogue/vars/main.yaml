@@ -1,6 +1,6 @@
 course: ansible
 duration: 10hrs
-
+app_version: v4
 
 # vars role have highest priority
 # default role have low priority
