@@ -4,13 +4,25 @@
 # ansible_password: "{{ vault_ansible_password }}"
 # mysql_root_password: "{{ vault_mysql_root_password }}"
 
+mysql_root_password: RoboShop@1
+rabbitmq_user: roboshop
+rabbitmq_password: roboshop123
+shipping_db_user: shipping
+shipping_db_password: RoboShop@1
 
+domain : mvvsnm.online
 mongodb_host: "mongodb-{{ env }}.mvvsnm.online"
 redis_host: "redis-{{ env }}.mvvsnm.online"
 mysql_host: "mysql-{{ env }}.mvvsnm.online"
 rabbitmq_host: "rabbitmq-{{ env }}.mvvsnm.online"
-catalogue_host: "catalogue-{{ env }}.mvvsnm.online"
-cart_host: "cart-{{ env }}.mvvsnm.online"
-user_host: "user-{{ env }}.mvvsnm.online"
-shipping_host: "shipping-{{ env }}.mvvsnm.online"
-payment_host: "payment-{{ env }}.mvvsnm.online"
+catalogue_host: "catalogue.backend-alb-{{ env }}.mvvsnm.online"
+cart_host: "cart.backend-alb-{{ env }}.mvvsnm.online"
+user_host: "user.backend-alb-{{ env }}.mvvsnm.online"
+shipping_host: "shipping.backend-alb-{{ env }}.mvvsnm.online"
+payment_host: "payment.backend-alb-{{ env }}.mvvsnm.online"
+
+# catalogue_host: "catalogue-{{ env }}.mvvsnm.online"
+# cart_host: "cart-{{ env }}.mvvsnm.online"
+# user_host: "user-{{ env }}.mvvsnm.online"
+# shipping_host: "shipping-{{ env }}.mvvsnm.online"
+# payment_host: "payment-{{ env }}.mvvsnm.online"
