@@ -47,5 +47,18 @@
     # Set MySQL root password
     # -------------------------------------
 
+    # - name: Set MySQL root password
+    #   command: mysql_secure_installation --set-root-pass {{ mysql_root_password }}
+
+
+   # -------------------------------------
+   # Set MySQL root password
+   # -------------------------------------
+
     - name: Set MySQL root password
-      command: mysql_secure_installation --set-root-pass {{ mysql_root_password }}
+      command: /sbin/mysql_secure_installation --set-root-pass "{{ mysql_root_password }}"
+      no_log: true
+
+    - name: Update MySQL remote root password
+      command: mysql -e "ALTER USER 'root'@'%' IDENTIFIED BY '{{ mysql_root_password }}';"
+      no_log: true
