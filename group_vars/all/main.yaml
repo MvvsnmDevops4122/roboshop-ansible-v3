@@ -5,11 +5,12 @@
 # mysql_root_password: "{{ vault_mysql_root_password }}"
 
 # Retrieve MySQL root password from AWS SSM Parameter Store
-mysql_root_password: "{{ lookup('amazon.aws.aws_ssm', '/roboshop/{{ env }}/mysql_root_password', decrypt=true, region='us-east-1') }}"
+# mysql_root_password: "{{ lookup('amazon.aws.aws_ssm', '/roboshop/{{ env }}/mysql_root_password', decrypt=true, region='us-east-1') }}"
 rabbitmq_user: roboshop
 rabbitmq_password: roboshop123
 shipping_db_user: shipping
 shipping_db_password: RoboShop@1
+mysql_root_password : RoboShop@1
 
 domain : mvvsnm.online
 mongodb_host: "mongodb-{{ env }}.mvvsnm.online"
