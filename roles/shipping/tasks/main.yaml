@@ -8,6 +8,14 @@
     name: common
     tasks_from: java
 
+- name: Install boto3 and botocore
+  ansible.builtin.pip:
+    name:
+      - boto3
+      - botocore
+    state: present
+    executable: pip3.9
+
 # --------------------------------------------------------
     # 8. Check Whether Cities Data Exists in MySQL
     # --------------------------------------------------------
